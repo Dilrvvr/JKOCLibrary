@@ -795,6 +795,11 @@ static __weak UIWindow *defaultWindow_ = nil;
         @"iPhone16,1" : @"iPhone 15 Pro",
         @"iPhone16,2" : @"iPhone 15 Pro Max",
         
+        @"iPhone17,1" : @"iPhone 16 Pro",
+        @"iPhone17,2" : @"iPhone 16 Pro Max",
+        @"iPhone17,3" : @"iPhone 16",
+        @"iPhone17,4" : @"iPhone 16 Plus",
+        
         
         // iPod touch
         
@@ -873,6 +878,9 @@ static __weak UIWindow *defaultWindow_ = nil;
         @"iPad14,1" : @"iPad mini (6th generation)",
         @"iPad14,2" : @"iPad mini (6th generation)",
         
+        @"iPad16,1" : @"iPad mini (A17 Pro)",
+        @"iPad16,2" : @"iPad mini (A17 Pro)",
+        
         
         // iPad Air
         
@@ -891,6 +899,11 @@ static __weak UIWindow *defaultWindow_ = nil;
         
         @"iPad13,16" : @"iPad Air (5th generation)",
         @"iPad13,17" : @"iPad Air (5th generation)",
+        
+        @"iPad14,8" : @"iPad Air 11-inch (M2)",
+        @"iPad14,9" : @"iPad Air 11-inch (M2)",
+        @"iPad14,10" : @"iPad Air 13-inch (M2)",
+        @"iPad14,11" : @"iPad Air 13-inch (M2)",
         
         
         // iPad Pro
@@ -948,6 +961,15 @@ static __weak UIWindow *defaultWindow_ = nil;
         @"iPad14,5-B" : @"iPad Pro (12.9-inch) (6th generation)",
         @"iPad14,6-A" : @"iPad Pro (12.9-inch) (6th generation)",
         @"iPad14,6-B" : @"iPad Pro (12.9-inch) (6th generation)",
+        
+        @"iPad16,3-A" : @"iPad Pro 11-inch (M4)",
+        @"iPad16,3-B" : @"iPad Pro 11-inch (M4)",
+        @"iPad16,4-A" : @"iPad Pro 11-inch (M4)",
+        @"iPad16,4-B" : @"iPad Pro 11-inch (M4)",
+        @"iPad16,5-A" : @"iPad Pro 13-inch (M4)",
+        @"iPad16,5-B" : @"iPad Pro 13-inch (M4)",
+        @"iPad16,6-A" : @"iPad Pro 13-inch (M4)",
+        @"iPad16,6-B" : @"iPad Pro 13-inch (M4)",
         
         
         // Apple Watch
@@ -1010,6 +1032,11 @@ static __weak UIWindow *defaultWindow_ = nil;
         @"Watch7,4" : @"Apple Watch Series 9 (GPS + Cellular)",
         
         @"Watch7,5" : @"Apple Watch Ultra 2",
+        
+        @"Watch7,8" : @"Apple Watch Series 10 (GPS)",
+        @"Watch7,9" : @"Apple Watch Series 10 (GPS)",
+        @"Watch7,10" : @"Apple Watch Series 10 (GPS + Cellular)",
+        @"Watch7,11" : @"Apple Watch Series 10 (GPS + Cellular)",
         
         
         // Apple TV
