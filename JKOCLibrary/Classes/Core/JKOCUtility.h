@@ -14,10 +14,11 @@ typedef UIImage * (^JKOCImageFailedBlock)(NSString *imageName);
 
 #define JKDevelopmentTeamId [JKOCUtility developmentTeamId]
 
-#define JKScreenBounds [UIScreen mainScreen].bounds
-#define JKScreenScale [UIScreen mainScreen].bounds.scale
-#define JKScreenWidth [UIScreen mainScreen].bounds.size.width
-#define JKScreenHeight [UIScreen mainScreen].bounds.size.height
+// 屏幕相关的宏取当前 App 所在的屏幕，取不到时为主屏，见 +currentScreen
+#define JKScreenBounds [JKOCUtility currentScreen].bounds
+#define JKScreenScale [JKOCUtility currentScreen].scale
+#define JKScreenWidth [JKOCUtility currentScreen].bounds.size.width
+#define JKScreenHeight [JKOCUtility currentScreen].bounds.size.height
 
 #define JKPortraitScreenBounds [JKOCUtility portraitScreenBounds]
 #define JKPortraitScreenWidth [JKOCUtility portraitScreenWidth]
@@ -113,6 +114,11 @@ typedef UIImage * (^JKOCImageFailedBlock)(NSString *imageName);
 
 /// keyWindow
 @property (class, nonatomic, readonly) UIWindow *keyWindow;
+
+/// 当前 App 所在的屏幕：取 keyWindow 所在 windowScene 的屏幕，其次取当前 windowScene 的屏幕
+/// 都取不到或不在主线程调用时返回主屏
+/// 双屏设备（如 iPhone Duo）上主屏不一定是 App 所在的屏幕
+@property (class, nonatomic, readonly) UIScreen *currentScreen;
 
 /// 安全区域 insets
 @property (class, nonatomic, readonly) UIEdgeInsets safeAreaInset;

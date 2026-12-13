@@ -60,13 +60,17 @@ static JKOCImageFailedBlock sw_oc_resourceImageFailedHandler;
 /// 竖屏的屏幕宽度
 + (CGFloat)portraitScreenWidth {
     
-    return MIN([UIScreen mainScreen].bounds.size.width, [UIScreen mainScreen].bounds.size.height);
+    CGSize screenSize = [self currentScreen].bounds.size;
+    
+    return MIN(screenSize.width, screenSize.height);
 }
 
 /// 竖屏的屏幕高度
 + (CGFloat)portraitScreenHeight {
     
-    return MAX([UIScreen mainScreen].bounds.size.width, [UIScreen mainScreen].bounds.size.height);
+    CGSize screenSize = [self currentScreen].bounds.size;
+    
+    return MAX(screenSize.width, screenSize.height);
 }
 
 /// 竖屏的屏幕bounds
@@ -269,6 +273,31 @@ static JKOCImageFailedBlock sw_oc_resourceImageFailedHandler;
     return keyWindow;
 }
 
+/// 当前 App 所在的屏幕
++ (UIScreen *)currentScreen {
+    
+    if (@available(iOS 13.0, *)) {
+        
+        // UIKit 对象只在主线程读取，其它线程沿用主屏
+        if ([NSThread isMainThread]) {
+            
+            UIWindowScene *windowScene = [self keyWindow].windowScene;
+            
+            if (!windowScene) {
+                
+                windowScene = [self currentWindowScene];
+            }
+            
+            if (windowScene.screen) {
+                
+                return windowScene.screen;
+            }
+        }
+    }
+    
+    return [UIScreen mainScreen];
+}
+
 /// 安全区域 insets
 + (UIEdgeInsets)safeAreaInset {
     
@@ -312,7 +341,7 @@ static JKOCImageFailedBlock sw_oc_resourceImageFailedHandler;
     return [self statusBarHeight] + 44.0;
 }
 
-/// 当前窗口的短边长度，取不到窗口时退回主屏的短边
+/// 当前窗口的短边长度，取不到窗口时退回当前屏幕的短边
 /// 双屏设备（如 iPhone Duo）上主屏不一定是 App 所在的屏幕，窗口也不一定等于屏幕，所以按窗口取
 + (CGFloat)currentShortSideLength {
     
@@ -418,7 +447,9 @@ static JKOCImageFailedBlock sw_oc_resourceImageFailedHandler;
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
         
-        CGFloat screenWidth = MIN(CGRectGetWidth([UIScreen mainScreen].bounds), CGRectGetHeight([UIScreen mainScreen].bounds));
+        CGRect screenBounds = [self currentScreen].bounds;
+        
+        CGFloat screenWidth = MIN(CGRectGetWidth(screenBounds), CGRectGetHeight(screenBounds));
         
         screenWidth = MIN(screenWidth, [self iPhoneMaxScreenWidth]);
         
