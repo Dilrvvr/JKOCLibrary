@@ -306,10 +306,25 @@ static JKOCImageFailedBlock sw_oc_resourceImageFailedHandler;
     
     if ([self isLandscape]) {
         
-        return MIN(JKScreenWidth, JKScreenHeight) > 400.0 ? 44.0 : 32.0;
+        return [self currentShortSideLength] > 400.0 ? 44.0 : 32.0;
     }
     
     return [self statusBarHeight] + 44.0;
+}
+
+/// 当前窗口的短边长度，取不到窗口时退回主屏的短边
+/// 双屏设备（如 iPhone Duo）上主屏不一定是 App 所在的屏幕，窗口也不一定等于屏幕，所以按窗口取
++ (CGFloat)currentShortSideLength {
+    
+    CGSize windowSize = [self keyWindow].bounds.size;
+    
+    if (windowSize.width > 0.0 &&
+        windowSize.height > 0.0) {
+        
+        return MIN(windowSize.width, windowSize.height);
+    }
+    
+    return MIN(JKScreenWidth, JKScreenHeight);
 }
 
 /// 底部安全区域高度
@@ -329,7 +344,7 @@ static JKOCImageFailedBlock sw_oc_resourceImageFailedHandler;
     // 横屏
     
     if (JKisDeviceiPad ||
-        MIN(JKScreenWidth, JKScreenHeight) > 400.0) { // iPad和大屏iPhone
+        [self currentShortSideLength] > 400.0) { // iPad和大屏iPhone
         
         return JKBottomSafeAreaInset + 49.0;
     }
