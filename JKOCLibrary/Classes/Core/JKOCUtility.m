@@ -281,7 +281,9 @@ static JKOCImageFailedBlock sw_oc_resourceImageFailedHandler;
         // UIKit 对象只在主线程读取，其它线程沿用主屏
         if ([NSThread isMainThread]) {
             
-            UIWindowScene *windowScene = [self keyWindow].windowScene;
+            // 不经由 +keyWindow：它会调宿主 AppDelegate、SceneDelegate 的 -window，
+            // 宿主在懒加载的 -window 里用屏幕宏时会无限递归
+            UIWindowScene *windowScene = defaultWindow_.windowScene;
             
             if (!windowScene) {
                 

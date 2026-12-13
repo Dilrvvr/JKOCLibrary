@@ -115,8 +115,9 @@ typedef UIImage * (^JKOCImageFailedBlock)(NSString *imageName);
 /// keyWindow
 @property (class, nonatomic, readonly) UIWindow *keyWindow;
 
-/// 当前 App 所在的屏幕：取 keyWindow 所在 windowScene 的屏幕，其次取当前 windowScene 的屏幕
+/// 当前 App 所在的屏幕：取 +makeDefaultWindow: 设置的 window 所在 windowScene 的屏幕，其次取当前 windowScene 的屏幕
 /// 都取不到或不在主线程调用时返回主屏
+/// 不调用 AppDelegate、SceneDelegate 的 -window，宿主可以在懒加载的 -window 里使用屏幕宏
 /// 双屏设备（如 iPhone Duo）上主屏不一定是 App 所在的屏幕
 @property (class, nonatomic, readonly) UIScreen *currentScreen;
 
