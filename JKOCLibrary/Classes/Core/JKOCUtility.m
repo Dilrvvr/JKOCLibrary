@@ -347,7 +347,19 @@ static JKOCImageFailedBlock sw_oc_resourceImageFailedHandler;
 /// 双屏设备（如 iPhone Duo）上主屏不一定是 App 所在的屏幕，窗口也不一定等于屏幕，所以按窗口取
 + (CGFloat)currentShortSideLength {
     
-    CGSize windowSize = [self keyWindow].bounds.size;
+    // 不经由 +keyWindow：它会调宿主 AppDelegate、SceneDelegate 的 -window，
+    // 宿主在懒加载的 -window 里取横屏导航栏高度时会无限递归
+    UIWindow *window = defaultWindow_;
+    
+    if (!window) {
+        
+        if (@available(iOS 15.0, *)) {
+            
+            window = [self currentWindowScene].keyWindow;
+        }
+    }
+    
+    CGSize windowSize = window.bounds.size;
     
     if (windowSize.width > 0.0 &&
         windowSize.height > 0.0) {
